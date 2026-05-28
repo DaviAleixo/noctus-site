@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Deep Black Theme - Noctus Company */
+  --background: oklch(0.05 0 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.08 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.08 0 0);
+  --popover-foreground: oklch(0.98 0 0);
+  
+  /* Purple Neon - Nubank Style */
+  --primary: oklch(0.65 0.25 300);
+  --primary-foreground: oklch(0.98 0 0);
+  
+  --secondary: oklch(0.12 0 0);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.15 0 0);
+  --muted-foreground: oklch(0.6 0 0);
+  --accent: oklch(0.65 0.25 300);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.2 0.02 300);
+  --input: oklch(0.12 0.01 300);
+  --ring: oklch(0.65 0.25 300);
+  
+  /* Neon Glow Color */
+  --neon: oklch(0.65 0.25 300);
+  --neon-glow: oklch(0.75 0.3 300);
+  
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: oklch(0.05 0 0);
+  --foreground: oklch(0.98 0 0);
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-neon: var(--neon);
+  --color-neon-glow: var(--neon-glow);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  ::selection {
+    background: oklch(0.65 0.25 300 / 0.3);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(0.08 0 0);
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.65 0.25 300 / 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.65 0.25 300 / 0.8);
+}
+
+/* Neon glow utilities */
+.neon-glow {
+  box-shadow: 
+    0 0 5px oklch(0.65 0.25 300 / 0.5),
+    0 0 20px oklch(0.65 0.25 300 / 0.3),
+    0 0 40px oklch(0.65 0.25 300 / 0.1);
+}
+
+.neon-text {
+  text-shadow: 
+    0 0 10px oklch(0.65 0.25 300 / 0.8),
+    0 0 20px oklch(0.65 0.25 300 / 0.5),
+    0 0 40px oklch(0.65 0.25 300 / 0.3);
+}
+
+.neon-border {
+  border-color: oklch(0.65 0.25 300 / 0.5);
+  box-shadow: 
+    0 0 5px oklch(0.65 0.25 300 / 0.3),
+    inset 0 0 5px oklch(0.65 0.25 300 / 0.1);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
